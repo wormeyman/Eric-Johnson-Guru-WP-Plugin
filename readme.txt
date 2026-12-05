@@ -21,6 +21,7 @@ Code Snippets for my lovely Clients. Various features and what not.
 * Don't redefine WP_ROCKET_WHITE_LABEL_ACCOUNT if a site already sets it
 * Prefix global function and variable names with ericjohnsonguru_
 * Tested up to WordPress 7.1
+* Add an Update URI header so WordPress.org never offers a same-named plugin as an update
 
 = 2.4.0 =
 * Remove the Yoast Web Stories canonical fix (fixed upstream in 2021)

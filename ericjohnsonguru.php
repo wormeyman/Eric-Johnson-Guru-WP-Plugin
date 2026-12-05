@@ -7,6 +7,7 @@ Version: 2.5.0
 Author: Eric Johnson
 Author URI: https://ericjohnson.guru/
 Requires PHP: 8.2
+Update URI: https://ericjohnson.guru/updates/eric-johnson-guru-plugin/
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
