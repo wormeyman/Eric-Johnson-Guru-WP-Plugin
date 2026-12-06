@@ -3,8 +3,8 @@ Contributors: wormeyman
 Donate link: https://ericjohnson.guru
 Tags: private
 Requires at least: 5.6
-Tested up to: 6.9
-Stable tag: 2.4.0
+Tested up to: 7.1
+Stable tag: 2.5.0
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -16,6 +16,26 @@ Code Snippets for my lovely Clients
 Code Snippets for my lovely Clients. Various features and what not.
 
 == Changelog ==
+= 2.5.0 =
+* Update plugin-update-checker to 6.0 (Parsedown 1.8.0 security update)
+* Don't redefine WP_ROCKET_WHITE_LABEL_ACCOUNT if a site already sets it
+* Prefix global function and variable names with ericjohnsonguru_
+* Tested up to WordPress 7.1
+* Add an Update URI header so WordPress.org never offers a same-named plugin as an update
+
+= 2.4.0 =
+* Remove the Yoast Web Stories canonical fix (fixed upstream in 2021)
+
+= 2.3.0 =
+* Remove unused files (http-headers.php, temp-wprocket-exclude.php, plugin.json)
+* Fix overscroll function name typo
+* Tested up to WordPress 6.9, require PHP 8.2
+
+= 2.2.3 =
+* Bump version.
+
+= 2.2.2 =
+* Update plugin-update-checker to v5 and build releases with GitHub Actions
 = 2.2.1 =
 * Add Remove Yoast canonical for web stories
  * This should fix the duplicate canonical error on web stories.

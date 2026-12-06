@@ -1,0 +1,42 @@
+name: Plugin Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pull-requests: write # lets the action post its results as a PR comment
+
+jobs:
+  plugin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Check the same files release.yml puts in the zip, in a folder named
+      # after the plugin slug, so CLAUDE.md, renovate.json and .github/
+      # are not scanned.
+      - name: Build plugin folder
+        run: |
+          mkdir Eric-Johnson-Guru-WP-Plugin
+          cp -r ericjohnsonguru.php readme.txt LICENSE plugin-update-checker Eric-Johnson-Guru-WP-Plugin/
+
+      - name: Run Plugin Check
+        uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
+        with:
+          build-dir: ./Eric-Johnson-Guru-WP-Plugin
+          # Vendored upstream code. Its findings are not ours to fix.
+          exclude-directories: plugin-update-checker
+          # These rules only apply to plugins hosted on WordPress.org. This
+          # plugin updates itself from GitHub on purpose, and its name
+          # contains the word "Plugin".
+          ignore-codes: |
+            plugin_updater_detected
+            update_modification_detected
+            trademarked_term
+          # Fail on warnings too, not just errors.
+          strict: true
